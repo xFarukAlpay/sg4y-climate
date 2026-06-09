@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f7f3;
+  --foreground: #2c3e50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.circuit-grid {
+  background-image:
+    linear-gradient(rgba(37, 61, 143, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 61, 143, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.page-shell {
+  overflow-x: hidden;
+  background:
+    linear-gradient(90deg, rgba(37, 61, 143, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(44, 62, 80, 0.05) 1px, transparent 1px),
+    #f4f7f3;
+  background-size: 96px 96px, 96px 96px, auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.media-mask {
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 88% 100%, 0 100%);
+}
+
+.brand-rule {
+  background: linear-gradient(90deg, #8fc24a 0 34%, #3b97d2 34% 67%, #f8a01b 67% 100%);
+}
+
+@keyframes sea-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sea-drift {
+  animation: sea-drift 28s linear infinite;
+}
+
+.sea-drift-slow {
+  animation: sea-drift 38s linear infinite reverse;
+}
+
+.logo-rail {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-scroll 34s linear infinite;
+}
+
+.logo-rail:hover .logo-track {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.infinite-slider {
+  overflow: hidden;
+}
+
+.infinite-slider-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: var(--slider-gap);
+  animation: infinite-slide var(--slider-duration) linear infinite;
+}
+
+.infinite-slider:hover .infinite-slider-track {
+  animation-duration: var(--slider-hover-duration);
+}
+
+@keyframes infinite-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - (var(--slider-gap) / 2)));
+  }
+}
