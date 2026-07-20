@@ -80,7 +80,7 @@ export function ImageGallery() {
               return (
                 <div
                   key={image.url}
-                  className="absolute inset-0 transition-[clip-path,opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
+                  className="absolute inset-0 transition-[clip-path,opacity,transform] duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)]"
                   style={{
                     clipPath: isActive ? "circle(145% at 50% 50%)" : "circle(0% at 50% 88%)",
                     opacity: isActive ? 1 : 0.35,

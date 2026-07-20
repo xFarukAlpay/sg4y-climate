@@ -198,12 +198,10 @@ export function PublicHeader({ locale, headerLogo }: { locale: Locale; headerLog
   const sub = subLabels[locale];
   const items = menuItems(locale, labels);
   const safeHeaderLogo = sanitizeLocalAssetPath(headerLogo, "/assets/partners/00-interreg-next.png");
-  const headerIsDark = !scrolled;
 
   React.useEffect(() => {
     const onScroll = () => {
-      const progress = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrolled(progress > 0.05);
+      setScrolled(window.scrollY > 12);
     };
 
     onScroll();
@@ -213,11 +211,17 @@ export function PublicHeader({ locale, headerLogo }: { locale: Locale; headerLog
 
   return (
     <header>
-      <nav data-state={menuState ? "active" : undefined} className="group fixed z-50 w-full pt-1 sm:pt-2">
+      <nav
+        data-state={menuState ? "active" : undefined}
+        data-scrolled={scrolled ? "true" : "false"}
+        className="group fixed z-50 w-full pt-1 sm:pt-2"
+      >
         <div
           className={cn(
-            "mx-auto max-w-[96rem] bg-[#f9fbf7]/18 px-3 shadow-[0_10px_40px_rgba(21,34,53,0.05)] ring-1 ring-white/16 backdrop-blur-md transition-all duration-300 sm:px-5 lg:px-6",
-            scrolled && "bg-[#f9fbf7]/88 shadow-[0_12px_50px_rgba(21,34,53,0.12)] ring-ink/10 backdrop-blur-2xl"
+            "mx-auto max-w-[96rem] px-3 ring-1 ring-ink/10 transition-all duration-300 sm:px-5 lg:px-6",
+            scrolled
+              ? "bg-white shadow-[0_12px_50px_rgba(21,34,53,0.14)]"
+              : "bg-[rgba(249,251,247,0.94)] shadow-[0_10px_40px_rgba(21,34,53,0.1)] backdrop-blur-xl"
           )}
         >
           <div className={cn("relative flex flex-wrap items-center justify-between gap-4 py-2 duration-200 lg:gap-5 lg:py-4", scrolled && "lg:py-2")}>
@@ -258,10 +262,7 @@ export function PublicHeader({ locale, headerLogo }: { locale: Locale; headerLog
                   <li key={item.href} className="group/item relative">
                     <Link
                       href={item.href}
-                      className={cn(
-                        "flex items-center gap-1 px-2 py-3 duration-150 xl:px-3",
-                        headerIsDark ? "text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.72)] hover:text-leaf" : "text-ink hover:text-basin"
-                      )}
+                      className="flex items-center gap-1 px-2 py-3 text-ink duration-150 hover:text-basin xl:px-3"
                     >
                       {item.name}
                       {item.children ? <ChevronRightIcon className="size-3 rotate-90" /> : null}
@@ -279,12 +280,7 @@ export function PublicHeader({ locale, headerLogo }: { locale: Locale; headerLog
                 ))}
               </ul>
 
-              <div
-                className={cn(
-                  "flex items-center gap-1 border text-xs font-extrabold shadow-sm backdrop-blur",
-                  headerIsDark ? "border-white/15 bg-white/10" : "border-ink/10 bg-white/88"
-                )}
-              >
+              <div className="flex items-center gap-1 border border-ink/10 bg-white/88 text-xs font-extrabold shadow-sm backdrop-blur">
                 {locales.map((item) => (
                   <Link
                     key={item}
@@ -293,9 +289,7 @@ export function PublicHeader({ locale, headerLogo }: { locale: Locale; headerLog
                       "px-3 py-2 transition",
                       item === locale
                         ? "bg-basin text-white shadow-sm"
-                        : headerIsDark
-                          ? "text-white/78 hover:bg-white/12 hover:text-white"
-                          : "text-ink/85 hover:bg-ink/5 hover:text-ink"
+                        : "text-ink/85 hover:bg-ink/5 hover:text-ink"
                     )}
                   >
                     {item.toUpperCase()}

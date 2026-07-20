@@ -130,7 +130,7 @@ export default function VaporizeTextCycle({
 
   const globalDpr = useMemo(() => {
     if (typeof window !== "undefined") {
-      return window.devicePixelRatio * 1.5 || 1;
+      return Math.min(2, window.devicePixelRatio || 1);
     }
     return 1;
   }, []);
@@ -214,6 +214,11 @@ export default function VaporizeTextCycle({
     let frameId: number;
 
     const animate = (currentTime: number) => {
+      if (currentTime - lastTime < 32) {
+        frameId = requestAnimationFrame(animate);
+        return;
+      }
+
       const deltaTime = (currentTime - lastTime) / 1000;
       lastTime = currentTime;
 

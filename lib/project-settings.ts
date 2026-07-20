@@ -174,11 +174,15 @@ export function parseMetrics(value: string) {
 export function parseTimeline(value: string): TimelinePeriod[] {
   return splitLines(value).map((line) => {
     const [period = "", title = "", packages = ""] = line.split("|").map((item) => item.trim());
-    const packageSeparator = packages.includes(";") ? ";" : ",";
+    const workPackages = packages
+      .split(/[;,]\s*(?=(?:WP|İş Paketi|Is Paketi)\s*\d+\s*[-–—])/i)
+      .map((item) => item.trim())
+      .filter(Boolean);
+
     return {
       period,
       title,
-      workPackages: packages.split(packageSeparator).map((item) => item.trim()).filter(Boolean)
+      workPackages
     };
   }).filter((item) => item.period && item.title);
 }

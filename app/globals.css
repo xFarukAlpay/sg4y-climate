@@ -26,6 +26,23 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:active:not(:disabled),
+[role="button"]:active {
+  opacity: 0.82;
 }
 
 input,
@@ -124,8 +141,9 @@ select {
   animation: infinite-slide var(--slider-duration) linear infinite;
 }
 
-.infinite-slider:hover .infinite-slider-track {
-  animation-duration: var(--slider-hover-duration);
+.infinite-slider:hover .infinite-slider-track,
+.infinite-slider:focus-within .infinite-slider-track {
+  animation-play-state: paused;
 }
 
 @keyframes infinite-slide {
@@ -135,5 +153,18 @@ select {
 
   to {
     transform: translateX(calc(-50% - (var(--slider-gap) / 2)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sea-drift,
+  .sea-drift-slow,
+  .logo-track,
+  .infinite-slider-track {
+    animation-play-state: paused;
   }
 }

@@ -46,7 +46,7 @@ export function ProcessModel({ eyebrow, title, steps }: ProcessModelProps) {
                     type="button"
                     onClick={() => setActiveIndex(index)}
                     className={[
-                      "w-full rounded-xl border px-4 py-3 text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky sm:rounded-[1.4rem] sm:px-5 sm:py-4",
+                      "w-full rounded-xl border px-4 py-3 text-left transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky sm:rounded-[1.4rem] sm:px-5 sm:py-4",
                       isActive ? "border-[#050b1c] bg-[#050b1c] text-white shadow-[0_22px_50px_rgba(5,11,28,0.18)]" : "border-basin/12 bg-white text-ink shadow-sm hover:-translate-y-0.5 hover:border-sky/35"
                     ].join(" ")}
                   >
@@ -73,7 +73,7 @@ export function ProcessModel({ eyebrow, title, steps }: ProcessModelProps) {
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   className={[
-                    "absolute w-[55%] rounded-[1.8rem] border bg-white p-8 text-left transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky",
+                    "absolute w-[55%] rounded-[1.8rem] border bg-white p-8 text-left transition-[transform,opacity,border-color,box-shadow] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky",
                     cardPositions[index],
                     isActive
                       ? "z-30 scale-105 border-2 border-sky/70 opacity-100 shadow-[0_34px_110px_rgba(59,151,210,0.24)]"

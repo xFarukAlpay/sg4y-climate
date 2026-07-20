@@ -8,7 +8,7 @@ import { categoryLabel } from "@/lib/category-labels";
 import { navLabels } from "@/lib/i18n";
 import { Locale, PostView } from "@/lib/types";
 
-const FLIP_SPEED = 750;
+const FLIP_SPEED = 420;
 const flipTiming: KeyframeAnimationOptions = { duration: FLIP_SPEED, iterations: 1 };
 
 const flipAnimationTop: Keyframe[] = [{ transform: "rotateX(0)" }, { transform: "rotateX(-90deg)" }, { transform: "rotateX(-90deg)" }];
@@ -114,7 +114,7 @@ export function PostFlipGallery({ posts, locale }: { posts: PostView[]; locale: 
     gallery.setAttribute("data-title", "");
 
     unitRef.current.forEach((el, index) => {
-      const delay = (isReverse && index !== 1 && index !== 2) || (!isReverse && (index === 1 || index === 2)) ? FLIP_SPEED - 200 : 0;
+      const delay = (isReverse && index !== 1 && index !== 2) || (!isReverse && (index === 1 || index === 2)) ? FLIP_SPEED - 120 : 0;
       timersRef.current.push(window.setTimeout(() => setUnitImage(el, nextIndex), delay));
     });
 

@@ -15,6 +15,13 @@ const nextConfig = {
 
     return [
       {
+        source: "/assets/gallery/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          ...headers
+        ]
+      },
+      {
         source: "/(.*)",
         headers
       }

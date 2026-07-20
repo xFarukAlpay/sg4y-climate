@@ -1,0 +1,19 @@
+node_modules/
+.next*/
+.git/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.pid
+*.tsbuildinfo
+*.zip
+*.pdf
+*.docx
+*.xlsx
+.tools/
+7.Web Banner/
+BSB Program Logoları/
+Fotoğraf/
+Kullanım/
+Partner Logoları/

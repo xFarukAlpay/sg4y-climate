@@ -63,22 +63,22 @@ export function NewsletterForm({ locale, returnTo, status, site }: { locale: Loc
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-leaf">{labels.eyebrow}</p>
           <h2 className="mt-4 text-balance text-3xl font-extrabold leading-tight sm:text-5xl">{labels.title}</h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">{labels.body}</p>
+          <p className="mt-5 max-w-2xl text-base font-bold leading-7 text-white/80 sm:text-lg sm:leading-8">{labels.body}</p>
           {status === "sent" ? <p className="mt-5 border-l-4 border-leaf bg-white/8 px-4 py-3 text-sm font-bold text-white">{labels.sent}</p> : null}
           {status === "error" ? <p className="mt-5 border-l-4 border-amber bg-white/8 px-4 py-3 text-sm font-bold text-white">{labels.error}</p> : null}
         </div>
         <form action={subscribeNewsletterAction} className="grid gap-3 bg-white p-4 shadow-[0_20px_80px_rgba(0,0,0,0.18)] sm:grid-cols-[1fr_1fr_auto] sm:p-5">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="returnTo" value={returnTo} />
-          <label className="grid gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-ink/45">
+          <label className="grid gap-2 text-sm font-extrabold uppercase tracking-[0.12em] text-ink/60">
             {labels.name}
-            <input name="name" className="h-12 border border-ink/15 px-3 text-base font-normal normal-case tracking-normal text-ink outline-none focus:border-sky" />
+            <input name="name" className="h-12 border border-ink/15 px-3 text-base font-bold normal-case tracking-normal text-ink outline-none focus:border-sky" />
           </label>
-          <label className="grid gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-ink/45">
+          <label className="grid gap-2 text-sm font-extrabold uppercase tracking-[0.12em] text-ink/60">
             {labels.email}
-            <input required type="email" name="email" className="h-12 border border-ink/15 px-3 text-base font-normal normal-case tracking-normal text-ink outline-none focus:border-sky" />
+            <input required type="email" name="email" className="h-12 border border-ink/15 px-3 text-base font-bold normal-case tracking-normal text-ink outline-none focus:border-sky" />
           </label>
-          <button className="h-12 self-end bg-leaf px-6 text-sm font-extrabold text-ink transition hover:bg-basin hover:text-white">{labels.submit}</button>
+          <button className="h-12 self-end bg-leaf px-6 text-base font-extrabold text-ink transition hover:bg-basin hover:text-white">{labels.submit}</button>
         </form>
       </div>
     </section>

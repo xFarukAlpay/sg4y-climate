@@ -28,9 +28,8 @@ export function HomeHero({ locale, home, metrics, partners, fundingText, heroVid
       <div className="relative isolate min-h-[760px] pb-44 pt-28 md:min-h-[980px] md:py-32 md:pb-40 lg:min-h-[1060px] lg:pb-44 lg:pt-72">
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-5 sm:px-6 lg:block lg:px-12">
           <div className="mx-auto max-w-lg text-center lg:ml-0 lg:max-w-full lg:text-left">
-            <p className="inline-flex text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-leaf sm:text-xs sm:tracking-[0.22em]">{home.heroEyebrow[locale]}</p>
-            <h1 className="mt-6 max-w-5xl text-balance text-5xl font-extrabold leading-[0.92] text-white md:mt-8 md:text-7xl lg:mt-14 xl:text-[8.5rem]">SG4Y-CLIMATE</h1>
-            <p className="mt-5 max-w-3xl text-balance text-xl font-extrabold leading-snug text-white sm:text-2xl md:mt-8 md:text-4xl md:leading-tight">{home.heroTitle[locale]}</p>
+            <h1 className="max-w-5xl text-balance text-3xl font-extrabold leading-[0.92] text-white md:text-5xl lg:mt-14 lg:text-[3.5rem] xl:text-[4.5rem]">SG4Y-CLIMATE</h1>
+            <p className="mt-5 max-w-3xl text-balance text-lg font-extrabold leading-snug text-white sm:text-xl md:mt-8 md:text-3xl md:leading-tight">{home.heroTitle[locale]}</p>
             <p className="mt-4 max-w-2xl text-balance text-sm leading-6 text-white/75 sm:text-lg sm:leading-8 md:mt-7">{home.heroSubtitle[locale]}</p>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-2 sm:mt-11 sm:flex-row sm:items-center lg:justify-start">
@@ -75,7 +74,7 @@ export function HomeHero({ locale, home, metrics, partners, fundingText, heroVid
               <p className="text-center text-xl font-black leading-7 text-ink md:text-end">{labels.partners}</p>
             </div>
             <div className="relative py-9 md:w-[calc(100%-11rem)]">
-              <InfiniteSlider speedOnHover={18} speed={36} gap={168}>
+              <InfiniteSlider speed={36} gap={168}>
                 {partners.map((partner) => (
                   <Link key={partner.name} href={`/${locale}/partnership#partner-${partner.slug}`} className={`flex items-center justify-center ${partner.isProgramme ? "h-36 w-96 sm:w-[28rem]" : "h-20 w-64 sm:w-80"}`}>
                     <Image
@@ -83,7 +82,7 @@ export function HomeHero({ locale, home, metrics, partners, fundingText, heroVid
                       alt={partner.name}
                       width={partner.width}
                       height={partner.height}
-                      className={`mx-auto w-fit object-contain saturate-100 transition duration-300 hover:scale-[1.04] hover:saturate-125 ${
+                      className={`mx-auto w-fit object-contain saturate-100 transition duration-300 hover:scale-[1.04] hover:saturate-125 ${partner.slug === "galati-municipality" ? "scale-[0.78]" : ""} ${
                         partner.isProgramme ? "max-h-36" : "max-h-12 sm:max-h-16"
                       }`}
                     />

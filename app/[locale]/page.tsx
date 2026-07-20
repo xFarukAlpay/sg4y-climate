@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GalleryPreloader } from "@/components/GalleryPreloader";
 import { HomeHero } from "@/components/HomeHero";
 import { MobileReveal } from "@/components/MobileReveal";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -130,9 +131,11 @@ export default async function HomePage({
   const pageMetrics = parseMetrics(project.metricsText[locale]);
   const timelinePeriods = parseTimeline(project.timelineText[locale]);
   const galleryData = buildGalleryData(locale, home.galleryImages || []);
+  const galleryUrls = galleryData.map((item) => item.photo.url);
 
   return (
     <main className="page-shell">
+      <GalleryPreloader urls={galleryUrls} />
       <HomeHero
         locale={locale}
         home={home}
@@ -190,13 +193,13 @@ export default async function HomePage({
       </section>
 
       <section className="hidden min-h-[165vh] bg-[#152235] text-white md:block">
-        <div className="sticky top-0 flex h-[100svh] min-h-[640px] w-full flex-col items-center justify-center overflow-hidden py-8">
-            <div className="relative z-10 mx-auto grid max-w-4xl gap-4 px-4 text-center">
-              <h2 className="text-balance text-4xl font-extrabold leading-none sm:text-6xl">{page.galleryTitle}</h2>
-            </div>
-            <div className="relative mt-9 h-[36svh] min-h-[300px] max-h-[390px] w-full lg:mt-10">
-              <CircularGallery items={galleryData} radius={740} autoRotateSpeed={0.11} />
-            </div>
+        <div className="sticky top-0 flex h-[100svh] min-h-[640px] w-full flex-col items-center overflow-hidden pb-8 pt-[10rem] lg:pt-[14rem] xl:pt-[clamp(10rem,18svh,11rem)]">
+          <div className="relative z-30 mx-auto w-full max-w-5xl shrink-0 px-6 text-center">
+            <h2 className="text-balance text-4xl font-extrabold leading-[1.05] sm:text-6xl">{page.galleryTitle}</h2>
+          </div>
+          <div className="relative mt-28 h-[46svh] min-h-[320px] max-h-[440px] w-full shrink-0 lg:mt-32">
+            <CircularGallery items={galleryData} radius={740} autoRotateSpeed={0.11} />
+          </div>
         </div>
       </section>
 
@@ -209,9 +212,9 @@ export default async function HomePage({
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-leaf">{page.contactKicker}</p>
             <h2 className="mt-5 max-w-3xl text-balance text-5xl font-extrabold leading-none">{home.contactCtaTitle[locale]}</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{home.contactCtaBody[locale]}</p>
+            <p className="mt-6 max-w-2xl text-lg font-bold leading-8 text-white/85 sm:text-xl sm:leading-9">{home.contactCtaBody[locale]}</p>
           </div>
-          <Link href={`/${locale}/iletisim`} className="w-fit shrink-0 bg-white px-7 py-3 text-sm font-extrabold text-basin transition hover:bg-leaf hover:text-ink">
+          <Link href={`/${locale}/iletisim`} className="w-fit shrink-0 bg-white px-7 py-3 text-base font-extrabold text-basin transition hover:bg-leaf hover:text-ink">
             {labels.contact}
           </Link>
         </div>
